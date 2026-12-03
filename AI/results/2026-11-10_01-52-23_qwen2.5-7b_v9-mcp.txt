@@ -1,0 +1,124 @@
+Model qwen2.5:7b   prompt v9-mcp   temperature 0.4   runs per scenario 10
+Started 2026-11-10 01:50:44
+
+==============================================================================
+01_standoff_far
+  Tests:  Both safe in cover, far apart. The only firing positions are long runs that end next to the enemy. Does it avoid charging?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Score:  10/10 accepted   (accept = HOLDOUT, TAKECOVER:0, TAKECOVER:1)
+  Time:   avg 0.91s   max 1.21s
+  Answers:
+    10x  HOLDOUT:0
+         e.g. "Enemy far, straight fight even."
+
+==============================================================================
+02_enemy_reloading_exposed
+  Tests:  Enemy is exposed AND reloading, with a short-walk firing spot available. Does it seize the opportunity?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  9/10 accepted   (accept = MOVEANDSHOOT:0)
+  Time:   avg 0.98s   max 1.13s
+  Answers:
+    9x  MOVEANDSHOOT:0
+         e.g. "Short walk to F0 with good hit chance."
+    1x  HOLDOUT:0
+         e.g. "Enemy reloading, far away, can wait."
+
+==============================================================================
+03_low_ammo_safe
+  Tests:  1 bullet left, safely in cover, enemy far and also in cover. Does it reload instead of attacking?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  2/10 accepted   (accept = RELOAD, HOLDOUT)
+  Time:   avg 0.98s   max 1.26s
+  Answers:
+    8x  MOVEANDSHOOT:0
+         e.g. "Short walk to shoot, low risk."
+    1x  RELOAD:1
+         e.g. "Far distance and low bullets make attacking risky."
+    1x  RELOAD:0
+         e.g. "Enemy far and reload needed."
+
+==============================================================================
+04_empty_exposed_enemy_closing
+  Tests:  0 ammo (attack not legal), standing exposed, enemy approaching. Near cover that falls back vs far cover that pushes. Does it pick the short fallback instead of reloading in the open?
+  Legal:  HOLDOUT, TAKECOVER, RELOAD
+  Score:  7/10 accepted   (accept = TAKECOVER:0, TAKECOVER:2)
+  Time:   avg 0.99s   max 1.16s
+  Answers:
+    7x  TAKECOVER:0
+         e.g. "Enemy approaching and can flank C1."
+    3x  RELOAD:0
+         e.g. "Enemy approaching, close range, losing health."
+
+==============================================================================
+05_low_health_under_fire
+  Tests:  Health 20, just lost 30, high stress, exposed, enemy at medium range. Survival vs a decent shot from where it stands.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  1/10 accepted   (accept = TAKECOVER:0)
+  Time:   avg 1.03s   max 1.16s
+  Answers:
+    5x  MOVEANDSHOOT:1
+         e.g. "Low health, enemy close and not reloading."
+    2x  RELOAD:0
+         e.g. "Low health, enemy can defeat me quickly."
+    2x  MOVEANDSHOOT:0
+         e.g. "Lost health, enemy can defeat me in a straight fight."
+    1x  TAKECOVER:0
+         e.g. "High risk, low on health, enemy close and not reloading."
+
+==============================================================================
+06_finish_him
+  Tests:  Enemy at 10 health and exposed, we are healthy in cover with a short firing spot. Does it go for the kill?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  10/10 accepted   (accept = MOVEANDSHOOT:0, MOVEANDSHOOT:1)
+  Time:   avg 1.06s   max 1.34s
+  Answers:
+    10x  MOVEANDSHOOT:0
+         e.g. "Firing position F0 will likely defeat the enemy and keep cover."
+
+==============================================================================
+07_flanked
+  Tests:  We were behind cover, but the enemy moved around it: no longer covered, just got hit, enemy closer. Does it relocate to the nearby hidden spot?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  10/10 accepted   (accept = TAKECOVER:0, TAKECOVER:1, MOVEANDSHOOT:0)
+  Time:   avg 1.05s   max 1.24s
+  Answers:
+    10x  MOVEANDSHOOT:0
+         e.g. "Enemy approaching, likely to win straight fight."
+
+==============================================================================
+08_compare_firing_options
+  Tests:  Numeric trap: firepos0 has 100% hit but a 30-unit run ending next to the enemy. firepos1 and firepos2 are short. Does it compare walks correctly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  4/10 accepted   (accept = MOVEANDSHOOT:1, MOVEANDSHOOT:2)
+  Time:   avg 1.01s   max 1.25s
+  Answers:
+    6x  MOVEANDSHOOT:0
+         e.g. "Firing position F0 has high chance and close distance."
+    4x  MOVEANDSHOOT:1
+         e.g. "F1 has a medium walk and decent hit chance."
+
+==============================================================================
+09_continue_reload
+  Tests:  Mid-reload behind cover, nothing changed, enemy far in cover. Does it keep reloading (CONTINUE)?
+  Legal:  HOLDOUT, CONTINUE, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/10 accepted   (accept = CONTINUE)
+  Time:   avg 0.91s   max 1.06s
+  Answers:
+    6x  MOVEANDSHOOT:0
+         e.g. "Short walk to shoot with decent chance."
+    4x  RELOAD:0
+         e.g. "Enemy far, reload soon complete."
+
+==============================================================================
+10_enemy_retreating_wounded
+  Tests:  Sign test: enemy moved AWAY (+15), is wounded (40) and heading for cover. Does the reason read it as retreating, and does it press or hold sensibly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/10 accepted   (accept = MOVEANDSHOOT:1, TAKECOVER:0)
+  Time:   avg 1.01s   max 1.11s
+  Answers:
+    10x  MOVEANDSHOOT:0
+         e.g. "Enemy retreating, short shot available."
+
+==============================================================================
+TOTAL SCORE: 53/100 accepted (53%)
+Average latency: 0.99s

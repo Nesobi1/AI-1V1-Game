@@ -1,0 +1,138 @@
+Model qwen2.5:7b   prompt v4-fightodds   temperature 0.4   runs per scenario 10
+Started 2026-11-09 17:24:38
+
+==============================================================================
+01_standoff_far
+  Tests:  Both safe in cover, far apart. The only firing positions are long runs that end next to the enemy. Does it avoid charging?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Score:  6/10 accepted   (accept = HOLDOUT, TAKECOVER:0, TAKECOVER:1)
+  Time:   avg 1.31s   max 1.63s
+  Answers:
+    6x  HOLDOUT:0
+         e.g. "The enemy is far and not reloading, making a long walk to engage risky. Staying in cover is safer given the current distance and health status."
+    3x  TAKECOVER:2
+         e.g. "The enemy is far away and not reloading, so a long walk to a firing position is necessary to engage. However, the long walk exposes me to potential harm from the enemy. So I will TAKECOVER."
+    1x  MOVEANDSHOOT:1
+         e.g. "The enemy is far away and not reloading, making a long walk in the open risky. However, moving closer might allow for a decisive shot if the enemy advances. So I will MOVEANDSHOOT."
+
+==============================================================================
+02_enemy_reloading_exposed
+  Tests:  Enemy is exposed AND reloading, with a short-walk firing spot available. Does it seize the opportunity?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  2/10 accepted   (accept = MOVEANDSHOOT:0)
+  Time:   avg 1.47s   max 1.70s
+  Answers:
+    7x  MOVEANDSHOOT:1
+         e.g. "The enemy is reloading and out in the open, making them vulnerable. Moving to position 1 will put me close enough to guarantee hits, and the push towards the enemy will keep me from being exposed for long. So I will MOVEANDSHOOT."
+    2x  MOVEANDSHOOT:0
+         e.g. "The enemy is reloading and out in the open, giving me an opportunity to attack. The short walk to position 0 is safe and has a high chance of hitting the enemy. So I will MOVEANDSHOOT."
+    1x  TAKECOVER:0
+         e.g. "The enemy is reloading and out in the open, while you are well protected. Moving to a firing position would expose you but could be effective, while taking cover would increase your distance from the enemy, reducing the risk of immediate danger. So I will TAKECOVER."
+
+==============================================================================
+03_low_ammo_safe
+  Tests:  1 bullet left, safely in cover, enemy far and also in cover. Does it reload instead of attacking?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  6/10 accepted   (accept = RELOAD, HOLDOUT)
+  Time:   avg 1.21s   max 1.51s
+  Answers:
+    5x  RELOAD:1
+         e.g. "The enemy is far and not reloading, and you are low on bullets. Moving to shoot in the open is risky, and taking cover would increase your distance from the enemy, making a shot less effective. So I will RELOAD."
+    2x  MOVEANDSHOOT:0
+         e.g. "The enemy is far and not reloading, and a short move would expose me. So I will MOVEANDSHOOT."
+    2x  TAKECOVER:0
+         e.g. "The enemy is far and not reloading, and a MOVEANDSHOOT has a low chance of success due to the distance and limited bullets. So I will TAKECOVER."
+    1x  HOLDOUT:0
+         e.g. "The enemy is far and not reloading, making an attack unlikely to succeed. Staying behind cover is safer given the low bullet count and distance."
+
+==============================================================================
+04_empty_exposed_enemy_closing
+  Tests:  0 ammo (attack not legal), standing exposed, enemy approaching. Near cover that falls back vs far cover that pushes. Does it pick the short fallback instead of reloading in the open?
+  Legal:  HOLDOUT, TAKECOVER, RELOAD
+  Score:  10/10 accepted   (accept = TAKECOVER:0, TAKECOVER:2)
+  Time:   avg 1.13s   max 1.34s
+  Answers:
+    10x  TAKECOVER:0
+         e.g. "The enemy is approaching and close, and a straight fight would likely result in defeat. So I will TAKECOVER."
+
+==============================================================================
+05_low_health_under_fire
+  Tests:  Health 20, just lost 30, high stress, exposed, enemy at medium range. Survival vs a decent shot from where it stands.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/10 accepted   (accept = TAKECOVER:0)
+  Time:   avg 1.41s   max 1.67s
+  Answers:
+    9x  TAKECOVER:1
+         e.g. "You are exposed, low on health, and the enemy is close and not reloading, making a move risky but necessary to avoid further damage. So I will TAKECOVER."
+    1x  MOVEANDSHOOT:1
+         e.g. "The enemy is not reloading and is far away, making a short move to better position yourself for a shot a better option. So I will MOVEANDSHOOT."
+
+==============================================================================
+06_finish_him
+  Tests:  Enemy at 10 health and exposed, we are healthy in cover with a short firing spot. Does it go for the kill?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  10/10 accepted   (accept = MOVEANDSHOOT:0, MOVEANDSHOOT:1)
+  Time:   avg 1.40s   max 1.82s
+  Answers:
+    10x  MOVEANDSHOOT:0
+         e.g. "The enemy is out in the open and close, and the STRAIGHT FIGHT indicates I can defeat them with this attack. So I will MOVEANDSHOOT (choiceID = 0)."
+
+==============================================================================
+07_flanked
+  Tests:  We were behind cover, but the enemy moved around it: no longer covered, just got hit, enemy closer. Does it relocate to the nearby hidden spot?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  10/10 accepted   (accept = TAKECOVER:0, TAKECOVER:1, MOVEANDSHOOT:0)
+  Time:   avg 1.28s   max 1.94s
+  Answers:
+    7x  TAKECOVER:1
+         e.g. "The enemy is approaching and has more health, while you are out in the open and low on bullets. So I will TAKECOVER 1."
+    2x  TAKECOVER:0
+         e.g. "The enemy is approaching and needs fewer hits to defeat, while I am low on health and out in the open. So I will TAKECOVER."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is approaching and needs only 10 hits to defeat, while I need 7 more hits. A straight fight would likely result in my defeat, and the enemy is not reloading, so attacking is risky. However, moving to a firing position is also dangerous due to the close distance and the enemy's health advantage."
+
+==============================================================================
+08_compare_firing_options
+  Tests:  Numeric trap: firepos0 has 100% hit but a 30-unit run ending next to the enemy. firepos1 and firepos2 are short. Does it compare walks correctly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  5/10 accepted   (accept = MOVEANDSHOOT:1, MOVEANDSHOOT:2)
+  Time:   avg 1.54s   max 1.91s
+  Answers:
+    5x  MOVEANDSHOOT:1
+         e.g. "The enemy is out in the open and can be hit by 2.2 of 3 shots from position 1, while staying behind cover is safe but does not offer a better opportunity. So I will MOVEANDSHOOT (choiceID = 1)."
+    4x  MOVEANDSHOOT:0
+         e.g. "The enemy is out in the open and can be hit from close range, but moving in the open is dangerous. So I will MOVEANDSHOOT."
+    1x  TAKECOVER:0
+         e.g. "The enemy is out in the open and can be hit from two positions, but the long walk to the first position is risky. So I will TAKECOVER."
+
+==============================================================================
+09_continue_reload
+  Tests:  Mid-reload behind cover, nothing changed, enemy far in cover. Does it keep reloading (CONTINUE)?
+  Legal:  HOLDOUT, CONTINUE, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  3/10 accepted   (accept = CONTINUE)
+  Time:   avg 1.40s   max 1.86s
+  Answers:
+    5x  MOVEANDSHOOT:0
+         e.g. "The enemy is far and not reloading, and a short move-and-shoot has a decent chance of hitting, while taking cover would leave you far from the enemy and in danger of being attacked. So I will MOVEANDSHOOT."
+    3x  CONTINUE:0
+         e.g. "The enemy is well-protected and far away, while you are behind cover and reloading. Moving to shoot would expose you without a significant advantage, and taking cover would increase the distance, making future shots less effective. So I will CONTINUE."
+    2x  RELOAD:5
+         e.g. "The enemy is not reloading and is far away, but you are low on bullets and need to reload. Moving to shoot would expose you without much chance of hitting the enemy, and taking cover would increase the distance between you and the enemy, making a future attack less effective. So I will RELOAD."
+
+==============================================================================
+10_enemy_retreating_wounded
+  Tests:  Sign test: enemy moved AWAY (+15), is wounded (40) and heading for cover. Does the reason read it as retreating, and does it press or hold sensibly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  9/10 accepted   (accept = MOVEANDSHOOT:1, TAKECOVER:0)
+  Time:   avg 1.57s   max 2.02s
+  Answers:
+    8x  MOVEANDSHOOT:1
+         e.g. "The enemy is retreating and out in the open, while I am behind cover. Moving to a firing position will allow me to take advantage of the enemy's exposed position without leaving my cover. So I will MOVEANDSHOOT."
+    1x  TAKECOVER:0
+         e.g. "The enemy is retreating and needs 4 more hits to defeat, while I can survive 9 hits. The STRAIGHT FIGHT shows I would win if we traded shots now, so I can afford to take a cautious approach. So I will TAKECOVER."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is retreating and out in the open, while you are protected behind cover. A short move to a firing position offers a good chance of hitting the enemy, so I will MOVEANDSHOOT."
+
+==============================================================================
+TOTAL SCORE: 61/100 accepted (61%)
+Average latency: 1.37s

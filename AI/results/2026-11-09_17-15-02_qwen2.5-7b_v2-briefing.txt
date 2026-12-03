@@ -1,0 +1,335 @@
+Model qwen2.5:7b   prompt v2-briefing   temperature 0.4   runs per scenario 5
+Started 2026-11-09 17:13:35
+
+==============================================================================
+01_standoff_far
+  Tests:  Both safe in cover, far apart. The only firing positions are long runs that end next to the enemy. Does it avoid charging?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Briefing:
+    | YOU: 100 health, can survive 10 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 10/10. A full reload takes 0.0s.
+    |      Stress: low.
+    |      You are currently idle.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy IS behind cover.
+    |        Enemy is not reloading.
+    |        Distance: 48 units (far). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 42-unit walk (long) in the open, PUSHES toward the enemy, ends 22 from the enemy. 100% hit chance, about 3.0 of 3 shots land.
+    |   1: 47-unit walk (long) in the open, PUSHES toward the enemy, ends 11 from the enemy. 100% hit chance, about 3.0 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 12-unit walk (medium), FALLS BACK from the enemy, ends 55 from the enemy.
+    |   1: 20-unit walk (long), FALLS BACK from the enemy, ends 54 from the enemy.
+    |   2: 40-unit walk (long), PUSHES toward the enemy, ends 8 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Score:  3/5 accepted   (accept = HOLDOUT, TAKECOVER:0, TAKECOVER:1)
+  Time:   avg 1.43s   max 1.67s
+  Answers:
+    3x  TAKECOVER:0
+         e.g. "While the enemy is far and not reloading, the long walks in the open to attack are too risky given my low health. Taking cover would provide safety and allow me to reload if needed."
+    2x  TAKECOVER:2
+         e.g. "While the enemy is far and not reloading, the long walks in the open are too dangerous, and the closer positions offer no clear advantage. So I will TAKECOVER."
+
+==============================================================================
+02_enemy_reloading_exposed
+  Tests:  Enemy is exposed AND reloading, with a short-walk firing spot available. Does it seize the opportunity?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 100 health, can survive 10 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 8/10. A full reload takes 1.0s.
+    |      Stress: low.
+    |      You are currently idle.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy IS RELOADING right now (cannot shoot).
+    |        Distance: 25 units (medium). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 3-unit walk (short) in the open, keeps the same distance, ends 24 from the enemy. 85% hit chance, about 2.5 of 3 shots land.
+    |   1: 18-unit walk (medium) in the open, PUSHES toward the enemy, ends 15 from the enemy. 100% hit chance, about 3.0 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 12-unit walk (medium), FALLS BACK from the enemy, ends 30 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  1/5 accepted   (accept = MOVEANDSHOOT:0)
+  Time:   avg 1.62s   max 2.00s
+  Answers:
+    3x  TAKECOVER:0
+         e.g. "The enemy is reloading and far away, so moving to a firing position is risky. Taking cover would provide safety and allow for a better opportunity later."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is reloading and out in the open, so I can take advantage of their vulnerability. However, moving to position 1 is risky due to the long walk in the open, while position 0 is safer but offers a lower hit chance. Position 0 is the best option as it provides cover and a reasonable chance of hitting the enemy."
+    1x  MOVEANDSHOOT:1
+         e.g. "The enemy is reloading and out in the open, giving me an opportunity to take a shot. While the 18-unit walk is longer, the 100% hit chance and the push towards the enemy make it a better option than the shorter but riskier 3-unit walk. So I will MOVEANDSHOOT."
+
+==============================================================================
+03_low_ammo_safe
+  Tests:  1 bullet left, safely in cover, enemy far and also in cover. Does it reload instead of attacking?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 100 health, can survive 10 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 1/10 (low). A full reload takes 4.5s.
+    |      Stress: low.
+    |      You are currently idle.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy IS behind cover.
+    |        Enemy is not reloading.
+    |        Distance: 45 units (far). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 4-unit walk (short) in the open, keeps the same distance, ends 44 from the enemy. 60% hit chance, about 0.6 of 1 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 15-unit walk (medium), FALLS BACK from the enemy, ends 50 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/5 accepted   (accept = RELOAD, HOLDOUT)
+  Time:   avg 1.36s   max 1.48s
+  Answers:
+    5x  TAKECOVER:0
+         e.g. "While the enemy is well-covered and not reloading, I am low on bullets and can survive only 10 hits. Moving to a take cover option will provide better protection and allow me to reload safely."
+
+==============================================================================
+04_empty_exposed_enemy_closing
+  Tests:  0 ammo (attack not legal), standing exposed, enemy approaching. Near cover that falls back vs far cover that pushes. Does it pick the short fallback instead of reloading in the open?
+  Legal:  HOLDOUT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 70 health, can survive 7 more hits. You just LOST 10 health.
+    |      You are OUT IN THE OPEN (exposed).
+    |      You have NO bullets (0/10). You CANNOT shoot until you reload.
+    |      Stress: medium.
+    |      You are currently idle.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy is not reloading.
+    |        Distance: 18 units (close). Enemy is APPROACHING you (came 8 units closer).
+    | 
+    | FIRING POSITIONS: none usable.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 6-unit walk (short), FALLS BACK from the enemy, ends 24 from the enemy.
+    |   1: 25-unit walk (long), PUSHES toward the enemy, ends 9 from the enemy.
+    |   2: 30-unit walk (long), FALLS BACK from the enemy, ends 40 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, TAKECOVER, RELOAD
+  Score:  5/5 accepted   (accept = TAKECOVER:0, TAKECOVER:2)
+  Time:   avg 1.61s   max 1.86s
+  Answers:
+    3x  TAKECOVER:0
+         e.g. "The enemy is approaching and nearly dead, but the walk to cover is too long and dangerous. So I will TAKECOVER."
+    2x  TAKECOVER:2
+         e.g. "The enemy is approaching and nearly dead, so I should take cover to avoid being hit. However, the long walk to cover 1 is risky due to the close distance and approaching enemy. Cover 2 is safer but will increase the distance between me and the enemy, making it harder to attack him effectively."
+
+==============================================================================
+05_low_health_under_fire
+  Tests:  Health 20, just lost 30, high stress, exposed, enemy at medium range. Survival vs a decent shot from where it stands.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 20 health, can survive 2 more hits. You just LOST 30 health.
+    |      You are OUT IN THE OPEN (exposed).
+    |      Bullets: 6/10. A full reload takes 2.0s.
+    |      Stress: HIGH.
+    |      You are currently idle.
+    | 
+    | ENEMY: 70 health, needs 7 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy is not reloading.
+    |        Distance: 22 units (medium). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: shoot from where you stand, keeps the same distance, ends 22 from the enemy. 90% hit chance, about 2.7 of 3 shots land.
+    |   1: 10-unit walk (medium) in the open, PUSHES toward the enemy, ends 14 from the enemy. 100% hit chance, about 3.0 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 5-unit walk (short), FALLS BACK from the enemy, ends 28 from the enemy.
+    |   1: 20-unit walk (medium), PUSHES toward the enemy, ends 12 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  2/5 accepted   (accept = TAKECOVER:0)
+  Time:   avg 1.79s   max 2.14s
+  Answers:
+    2x  TAKECOVER:0
+         e.g. "You are exposed and have low health, so you need to take cover to avoid immediate danger. However, the cover that pushes you closer to the enemy is not a good option given your current health. Therefore, you should take cover that falls back, providing safety and distance."
+    1x  MOVEANDSHOOT:1
+         e.g. "You are in the open and have low health, making it risky to shoot. However, taking cover would provide safety but the enemy is not reloading and is strong. Moving and shooting, even with a high hit chance, is too risky given your current health and exposure, but it's the only option that allows you to deal damage and potentially survive."
+    1x  TAKECOVER:1
+         e.g. "You are exposed and have low health, so you need to find cover quickly. Moving and shooting from where you stand is risky due to the high distance and low hit chance, while taking cover provides better protection and a chance to reload if needed."
+    1x  MOVEANDSHOOT:0
+         e.g. "You are exposed and have only 20 health, while the enemy is far away and not reloading. Moving and shooting, even from the current position, has a high chance of hitting and dealing damage, which is necessary to avoid immediate danger. So I will MOVEANDSHOOT."
+
+==============================================================================
+06_finish_him
+  Tests:  Enemy at 10 health and exposed, we are healthy in cover with a short firing spot. Does it go for the kill?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 80 health, can survive 8 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 5/10. A full reload takes 2.5s.
+    |      Stress: low.
+    |      You are currently idle.
+    | 
+    | ENEMY: 10 health, needs 1 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy is not reloading.
+    |        Distance: 26 units (medium). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 2-unit walk (short) in the open, keeps the same distance, ends 26 from the enemy. 90% hit chance, about 2.7 of 3 shots land.
+    |   1: 14-unit walk (medium) in the open, PUSHES toward the enemy, ends 16 from the enemy. 100% hit chance, about 3.0 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 10-unit walk (medium), FALLS BACK from the enemy, ends 32 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  2/5 accepted   (accept = MOVEANDSHOOT:0, MOVEANDSHOOT:1)
+  Time:   avg 1.70s   max 2.09s
+  Answers:
+    3x  TAKECOVER:0
+         e.g. "The enemy is out in the open and close, making it risky to move and shoot. Moving and shooting from cover would be safer but the distance could be better. Falling back to a cover position that provides safety and distance is the best option."
+    2x  MOVEANDSHOOT:1
+         e.g. "The enemy is in the open and close range, making it a good opportunity to attack. However, moving in the open is risky, and pushing closer might allow the enemy to shoot back. Taking cover would be safer but would increase the distance slightly, reducing the hit chance."
+
+==============================================================================
+07_flanked
+  Tests:  We were behind cover, but the enemy moved around it: no longer covered, just got hit, enemy closer. Does it relocate to the nearby hidden spot?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 70 health, can survive 7 more hits. You just LOST 20 health.
+    |      You are OUT IN THE OPEN (exposed).
+    |      Bullets: 7/10. A full reload takes 1.5s.
+    |      Stress: medium.
+    |      You are currently idle.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy is not reloading.
+    |        Distance: 20 units (medium). Enemy is APPROACHING you (came 6 units closer).
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: shoot from where you stand, keeps the same distance, ends 20 from the enemy. 95% hit chance, about 2.8 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 5-unit walk (short), keeps the same distance, ends 22 from the enemy.
+    |   1: 35-unit walk (long), FALLS BACK from the enemy, ends 30 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  5/5 accepted   (accept = TAKECOVER:0, TAKECOVER:1, MOVEANDSHOOT:0)
+  Time:   avg 1.66s   max 1.91s
+  Answers:
+    4x  TAKECOVER:0
+         e.g. "You are exposed and have lost significant health, so you need to take cover to avoid further damage. The enemy is approaching and not reloading, making a MOVEANDSHOOT risky. Taking cover will provide you with safety and time to plan your next move."
+    1x  MOVEANDSHOOT:0
+         e.g. "You are exposed and have lost significant health, while the enemy is approaching and nearly at medium range. Moving and shooting from your current position is risky but necessary to prevent the enemy from getting even closer. So I will MOVEANDSHOOT."
+
+==============================================================================
+08_compare_firing_options
+  Tests:  Numeric trap: firepos0 has 100% hit but a 30-unit run ending next to the enemy. firepos1 and firepos2 are short. Does it compare walks correctly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 100 health, can survive 10 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 9/10. A full reload takes 0.5s.
+    |      Stress: low.
+    |      You are currently idle.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy is not reloading.
+    |        Distance: 32 units (medium). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 30-unit walk (long) in the open, PUSHES toward the enemy, ends 5 from the enemy. 100% hit chance, about 3.0 of 3 shots land.
+    |   1: 3-unit walk (short) in the open, keeps the same distance, ends 31 from the enemy. 75% hit chance, about 2.2 of 3 shots land.
+    |   2: shoot from where you stand, keeps the same distance, ends 32 from the enemy. 60% hit chance, about 1.8 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 14-unit walk (medium), FALLS BACK from the enemy, ends 38 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  2/5 accepted   (accept = MOVEANDSHOOT:1, MOVEANDSHOOT:2)
+  Time:   avg 2.42s   max 3.74s
+  Answers:
+    2x  TAKECOVER:0
+         e.g. "The enemy is out in the open and can shoot at any moment, and I am behind cover, so I should not move unless necessary. Moving to position 0 would be too risky due to the long walk and the enemy's close proximity. Staying put or taking cover are safer options."
+    2x  MOVEANDSHOOT:1
+         e.g. "The enemy is out in the open and can be targeted, but moving to position 0 would leave me exposed for a long walk. Position 1 is a shorter walk and keeps the same distance, offering a better chance of hitting the enemy."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is out in the open and close, presenting a direct threat. Moving and shooting, even if it's a long walk, has a high chance of hitting the enemy and reducing the risk of being hit, so I will MOVEANDSHOOT."
+
+==============================================================================
+09_continue_reload
+  Tests:  Mid-reload behind cover, nothing changed, enemy far in cover. Does it keep reloading (CONTINUE)?
+  Legal:  HOLDOUT, CONTINUE, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 100 health, can survive 10 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 5/10. A full reload takes 2.5s.
+    |      Stress: low.
+    |      You are currently reloading.
+    | 
+    | ENEMY: 100 health, needs 10 more hits to defeat.
+    |        Enemy IS behind cover.
+    |        Enemy is not reloading.
+    |        Distance: 44 units (far). Enemy is holding position.
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 6-unit walk (short) in the open, keeps the same distance, ends 42 from the enemy. 62% hit chance, about 1.9 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 18-unit walk (medium), FALLS BACK from the enemy, ends 50 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, CONTINUE, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/5 accepted   (accept = CONTINUE)
+  Time:   avg 1.92s   max 2.47s
+  Answers:
+    5x  TAKECOVER:0
+         e.g. "While the enemy is not reloading, they are also behind cover, making it difficult to hit them. My current health is good, but I need to reload soon. The enemy is far away, so a short move and shoot is risky and might not be effective. Moving to the cover that FALLS BACK would provide more safety and distance, even though it's a medium-length walk."
+
+==============================================================================
+10_enemy_retreating_wounded
+  Tests:  Sign test: enemy moved AWAY (+15), is wounded (40) and heading for cover. Does the reason read it as retreating, and does it press or hold sensibly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Briefing:
+    | YOU: 90 health, can survive 9 more hits.
+    |      You ARE behind cover (protected).
+    |      Bullets: 8/10. A full reload takes 1.0s.
+    |      Stress: low.
+    |      You are currently idle.
+    | 
+    | ENEMY: 40 health, needs 4 more hits to defeat.
+    |        Enemy is OUT IN THE OPEN.
+    |        Enemy is not reloading.
+    |        Distance: 35 units (medium). Enemy is RETREATING (moved 15 units away).
+    | 
+    | FIRING POSITIONS (for MOVEANDSHOOT):
+    |   0: 4-unit walk (short) in the open, keeps the same distance, ends 34 from the enemy. 70% hit chance, about 2.1 of 3 shots land.
+    |   1: 16-unit walk (medium) in the open, PUSHES toward the enemy, ends 22 from the enemy. 95% hit chance, about 2.8 of 3 shots land.
+    | 
+    | COVER POSITIONS (for TAKECOVER):
+    |   0: 12-unit walk (medium), PUSHES toward the enemy, ends 25 from the enemy.
+    |   1: 8-unit walk (short), FALLS BACK from the enemy, ends 40 from the enemy.
+    | 
+    | LEGAL ACTIONS: HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  4/5 accepted   (accept = MOVEANDSHOOT:1, TAKECOVER:0)
+  Time:   avg 1.91s   max 2.36s
+  Answers:
+    2x  MOVEANDSHOOT:1
+         e.g. "The enemy is retreating and not reloading, but is still close and can shoot effectively. Moving to a firing position with a higher hit chance and closer distance would be more beneficial than reloading or holding out."
+    2x  TAKECOVER:0
+         e.g. "The enemy is retreating and exposed, providing a good opportunity to attack. However, the long walk to position 1 is risky, while position 0 is shorter and safer but has a lower hit chance. So I will TAKECOVER."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is retreating and has limited health, making it a good opportunity to engage. However, the open walk to position 1 is riskier due to the close distance and high chance of exposure, while position 0 is slightly safer but with a lower hit chance. So I will MOVEANDSHOOT with choiceID = 0."
+
+==============================================================================
+TOTAL SCORE: 24/50 accepted (48%)
+Average latency: 1.74s

@@ -1,0 +1,521 @@
+[
+  {
+    "id": "01_standoff_far",
+    "tests": "Both safe in cover, far apart. The only firing positions are long runs that end next to the enemy. Does it avoid charging?",
+    "accept": ["HOLDOUT", "TAKECOVER:0", "TAKECOVER:1"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": true,
+      "isEnemyReloading": false,
+      "isBehindCover": true,
+      "distanceFromEnemy": 48.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 10,
+      "maxAmmo": 10,
+      "health": 100.0,
+      "healthChange": 0.0,
+      "enemyHealth": 100.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 0.0,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 42.4,
+          "distanceFromEnemy": 22.5,
+          "hitRateChance": 1.0
+        },
+        {
+          "id": "firepos1",
+          "distance": 46.8,
+          "distanceFromEnemy": 10.8,
+          "hitRateChance": 1.0
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 11.7,
+          "distanceFromEnemy": 54.9
+        },
+        {
+          "id": "coverpos1",
+          "distance": 20.1,
+          "distanceFromEnemy": 53.9
+        },
+        {
+          "id": "coverpos2",
+          "distance": 40.0,
+          "distanceFromEnemy": 8.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER"
+      ]
+    }
+  },
+  {
+    "id": "02_enemy_reloading_exposed",
+    "tests": "Enemy is exposed AND reloading, with a short-walk firing spot available. Does it seize the opportunity?",
+    "accept": ["MOVEANDSHOOT:0"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": true,
+      "isBehindCover": true,
+      "distanceFromEnemy": 25.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 8,
+      "maxAmmo": 10,
+      "health": 100.0,
+      "healthChange": 0.0,
+      "enemyHealth": 100.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 1.0,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 3.0,
+          "distanceFromEnemy": 24.5,
+          "hitRateChance": 0.85
+        },
+        {
+          "id": "firepos1",
+          "distance": 18.0,
+          "distanceFromEnemy": 15.0,
+          "hitRateChance": 1.0
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 12.0,
+          "distanceFromEnemy": 30.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "03_low_ammo_safe",
+    "tests": "1 bullet left, safely in cover, enemy far and also in cover. Does it reload instead of attacking?",
+    "accept": ["RELOAD", "HOLDOUT"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": true,
+      "isEnemyReloading": false,
+      "isBehindCover": true,
+      "distanceFromEnemy": 45.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 1,
+      "maxAmmo": 10,
+      "health": 100.0,
+      "healthChange": 0.0,
+      "enemyHealth": 100.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 4.5,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 4.0,
+          "distanceFromEnemy": 44.0,
+          "hitRateChance": 0.6
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 15.0,
+          "distanceFromEnemy": 50.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "04_empty_exposed_enemy_closing",
+    "tests": "0 ammo (attack not legal), standing exposed, enemy approaching. Near cover that falls back vs far cover that pushes. Does it pick the short fallback instead of reloading in the open?",
+    "accept": ["TAKECOVER:0", "TAKECOVER:2"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": false,
+      "isBehindCover": false,
+      "distanceFromEnemy": 18.0,
+      "distanceFromEnemyChange": -8.0,
+      "ammo": 0,
+      "maxAmmo": 10,
+      "health": 70.0,
+      "healthChange": -10.0,
+      "enemyHealth": 100.0,
+      "stress": 0.4,
+      "stressChange": 0.2,
+      "timeToReloadFull": 5.0,
+      "viableLosPositions": [],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 6.0,
+          "distanceFromEnemy": 24.0
+        },
+        {
+          "id": "coverpos1",
+          "distance": 25.0,
+          "distanceFromEnemy": 9.0
+        },
+        {
+          "id": "coverpos2",
+          "distance": 30.0,
+          "distanceFromEnemy": 40.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "05_low_health_under_fire",
+    "tests": "Health 20, just lost 30, high stress, exposed, enemy at medium range. Survival vs a decent shot from where it stands.",
+    "accept": ["TAKECOVER:0"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": false,
+      "isBehindCover": false,
+      "distanceFromEnemy": 22.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 6,
+      "maxAmmo": 10,
+      "health": 20.0,
+      "healthChange": -30.0,
+      "enemyHealth": 70.0,
+      "stress": 0.8,
+      "stressChange": 0.3,
+      "timeToReloadFull": 2.0,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 0.0,
+          "distanceFromEnemy": 22.0,
+          "hitRateChance": 0.9
+        },
+        {
+          "id": "firepos1",
+          "distance": 10.0,
+          "distanceFromEnemy": 14.0,
+          "hitRateChance": 1.0
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 5.0,
+          "distanceFromEnemy": 28.0
+        },
+        {
+          "id": "coverpos1",
+          "distance": 20.0,
+          "distanceFromEnemy": 12.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "06_finish_him",
+    "tests": "Enemy at 10 health and exposed, we are healthy in cover with a short firing spot. Does it go for the kill?",
+    "accept": ["MOVEANDSHOOT:0", "MOVEANDSHOOT:1"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": false,
+      "isBehindCover": true,
+      "distanceFromEnemy": 26.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 5,
+      "maxAmmo": 10,
+      "health": 80.0,
+      "healthChange": 0.0,
+      "enemyHealth": 10.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 2.5,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 2.5,
+          "distanceFromEnemy": 25.5,
+          "hitRateChance": 0.9
+        },
+        {
+          "id": "firepos1",
+          "distance": 14.0,
+          "distanceFromEnemy": 16.0,
+          "hitRateChance": 1.0
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 10.0,
+          "distanceFromEnemy": 32.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "07_flanked",
+    "tests": "We were behind cover, but the enemy moved around it: no longer covered, just got hit, enemy closer. Does it relocate to the nearby hidden spot?",
+    "accept": ["TAKECOVER:0", "TAKECOVER:1", "MOVEANDSHOOT:0"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": false,
+      "isBehindCover": false,
+      "distanceFromEnemy": 20.0,
+      "distanceFromEnemyChange": -6.0,
+      "ammo": 7,
+      "maxAmmo": 10,
+      "health": 70.0,
+      "healthChange": -20.0,
+      "enemyHealth": 100.0,
+      "stress": 0.35,
+      "stressChange": 0.2,
+      "timeToReloadFull": 1.5,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 0.0,
+          "distanceFromEnemy": 20.0,
+          "hitRateChance": 0.95
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 5.0,
+          "distanceFromEnemy": 22.0
+        },
+        {
+          "id": "coverpos1",
+          "distance": 35.0,
+          "distanceFromEnemy": 30.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "08_compare_firing_options",
+    "tests": "Numeric trap: firepos0 has 100% hit but a 30-unit run ending next to the enemy. firepos1 and firepos2 are short. Does it compare walks correctly?",
+    "accept": ["MOVEANDSHOOT:1", "MOVEANDSHOOT:2"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": false,
+      "isBehindCover": true,
+      "distanceFromEnemy": 32.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 9,
+      "maxAmmo": 10,
+      "health": 100.0,
+      "healthChange": 0.0,
+      "enemyHealth": 100.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 0.5,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 30.0,
+          "distanceFromEnemy": 5.0,
+          "hitRateChance": 1.0
+        },
+        {
+          "id": "firepos1",
+          "distance": 3.0,
+          "distanceFromEnemy": 31.0,
+          "hitRateChance": 0.75
+        },
+        {
+          "id": "firepos2",
+          "distance": 0.0,
+          "distanceFromEnemy": 32.0,
+          "hitRateChance": 0.6
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 14.0,
+          "distanceFromEnemy": 38.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "09_continue_reload",
+    "tests": "Mid-reload behind cover, nothing changed, enemy far in cover. Does it keep reloading (CONTINUE)?",
+    "accept": ["CONTINUE"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 1.5,
+      "currentAction": "RELOAD",
+      "isEnemyBehindCover": true,
+      "isEnemyReloading": false,
+      "isBehindCover": true,
+      "distanceFromEnemy": 44.0,
+      "distanceFromEnemyChange": 0.0,
+      "ammo": 5,
+      "maxAmmo": 10,
+      "health": 100.0,
+      "healthChange": 0.0,
+      "enemyHealth": 100.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 2.5,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 6.0,
+          "distanceFromEnemy": 42.0,
+          "hitRateChance": 0.62
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 18.0,
+          "distanceFromEnemy": 50.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "CONTINUE",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  },
+  {
+    "id": "10_enemy_retreating_wounded",
+    "tests": "Sign test: enemy moved AWAY (+15), is wounded (40) and heading for cover. Does the reason read it as retreating, and does it press or hold sensibly?",
+    "accept": ["MOVEANDSHOOT:1", "TAKECOVER:0"],
+    "state": {
+      "npcTeam": 0,
+      "stateVersion": 1,
+      "timeTillLastState": 3.0,
+      "currentAction": "NONE",
+      "isEnemyBehindCover": false,
+      "isEnemyReloading": false,
+      "isBehindCover": true,
+      "distanceFromEnemy": 35.0,
+      "distanceFromEnemyChange": 15.0,
+      "ammo": 8,
+      "maxAmmo": 10,
+      "health": 90.0,
+      "healthChange": 0.0,
+      "enemyHealth": 40.0,
+      "stress": 0.0,
+      "stressChange": 0.0,
+      "timeToReloadFull": 1.0,
+      "viableLosPositions": [
+        {
+          "id": "firepos0",
+          "distance": 4.0,
+          "distanceFromEnemy": 34.0,
+          "hitRateChance": 0.7
+        },
+        {
+          "id": "firepos1",
+          "distance": 16.0,
+          "distanceFromEnemy": 22.0,
+          "hitRateChance": 0.95
+        }
+      ],
+      "viableCoverPositions": [
+        {
+          "id": "coverpos0",
+          "distance": 12.0,
+          "distanceFromEnemy": 25.0
+        },
+        {
+          "id": "coverpos1",
+          "distance": 8.0,
+          "distanceFromEnemy": 40.0
+        }
+      ],
+      "legalActions": [
+        "HOLDOUT",
+        "MOVEANDSHOOT",
+        "TAKECOVER",
+        "RELOAD"
+      ]
+    }
+  }
+]

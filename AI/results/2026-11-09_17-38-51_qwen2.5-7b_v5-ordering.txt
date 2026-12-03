@@ -1,0 +1,73 @@
+Model qwen2.5:7b   prompt v5-ordering   temperature 0.4   runs per scenario 10
+Started 2026-11-09 17:37:42
+
+==============================================================================
+11_hurt_but_enemy_reloading
+  Tests:  We are low (30 health) and exposed, but the enemy is exposed AND reloading at close range. Window to strike vs getting to safety.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 1.47s   max 2.07s
+  Answers:
+    5x  TAKECOVER:0
+         e.g. "The enemy is reloading and far enough that a short move would put you in danger, while staying open exposes you to potential defeat. So I will TAKECOVER 0."
+    2x  TAKECOVER:1
+         e.g. "You are exposed and low on health, while the enemy is reloading and close. Moving to a cover position that pushes you closer would be risky but might offer better protection in the long run. So I will TAKECOVER."
+    2x  HOLDOUT:0
+         e.g. "You are exposed and low on health, while the enemy is reloading and close. Moving to a firing position or cover would put you in danger, so staying in place is safer."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is reloading and close, making a direct shot risky but necessary to avoid losing more health. So I will MOVEANDSHOOT (choiceID = 0)."
+
+==============================================================================
+12_even_fight_in_the_open
+  Tests:  Both exposed, equal health (60), medium range, nobody reloading. A straight fight is even; nearby cover exists.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 1.39s   max 1.59s
+  Answers:
+    5x  MOVEANDSHOOT:1
+         e.g. "You are exposed and low on health, while the enemy is not reloading and is at medium distance. Moving to a firing position offers a better chance to defeat the enemy before they can react."
+    2x  TAKECOVER:1
+         e.g. "You are exposed and low on health, while the enemy is also low on health and in the same position. So I will TAKECOVER."
+    2x  TAKECOVER:0
+         e.g. "The enemy is out in the open and close, but not reloading, so a direct attack is risky. Moving to cover would be better, but the 15-unit walk is too long and risky given my low health."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is out in the open and can reach the closer position quickly, making it risky to move there. Staying in the open exposes you to potential retaliation, but moving closer would make you more vulnerable to the enemy's next action."
+
+==============================================================================
+13_enemy_pushing_our_cover
+  Tests:  We are healthy in cover with full ammo; an exposed enemy is charging at us (close, came 12 closer). Defend from cover vs relocate.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 1.26s   max 1.61s
+  Answers:
+    5x  TAKECOVER:0
+         e.g. "The enemy is approaching and can reach the firing positions quickly, but staying behind cover is safer. So I will TAKECOVER 0."
+    3x  MOVEANDSHOOT:0
+         e.g. "The enemy is approaching and close, but the STRAIGHT FIGHT shows I can win if we trade shots. Moving and shooting from position 0 is a short walk and high chance of hitting the enemy, which could end the fight quickly."
+    2x  HOLDOUT:0
+         e.g. "The enemy is approaching and close, but I am well-covered and can survive a straight fight. Moving to a firing position exposes me, while taking cover would leave me far from the enemy and risk being flanked."
+
+==============================================================================
+14_two_bullets_weak_reloading_enemy
+  Tests:  Only 2 bullets, in cover. Enemy is exposed, reloading, and at 20 health (needs 2 hits). An attack probably falls just short. Strike now or reload first?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 1.55s   max 1.77s
+  Answers:
+    10x  MOVEANDSHOOT:1
+         e.g. "The enemy is reloading and out in the open, making them vulnerable. Moving to position 1 will put me in a better firing position and likely defeat the enemy. So I will MOVEANDSHOOT."
+
+==============================================================================
+15_exposed_with_no_cover_options
+  Tests:  Exposed at 50 health, enemy in cover and far, NO cover positions available. Only shoot, hold or reload in the open.
+  Legal:  HOLDOUT, MOVEANDSHOOT, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 1.25s   max 1.64s
+  Answers:
+    8x  MOVEANDSHOOT:1
+         e.g. "You are exposed and low on health, while the enemy is well-covered and far away. So I will TAKECOVER."
+    2x  MOVEANDSHOOT:0
+         e.g. "You are exposed and low on health, while the enemy is well covered and far away. So I will TAKECOVER."
+
+==============================================================================
+Average latency: 1.38s

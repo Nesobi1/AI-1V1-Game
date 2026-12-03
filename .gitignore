@@ -1,0 +1,49 @@
+# ---- Unity: generated folders (Unity rebuilds these) ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ---- IDE files (Visual Studio / Rider / VS Code) ----
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ---- Unity build / crash files ----
+*.apk
+*.aab
+*.unitypackage
+sysinfo.txt
+crashlytics-buildid.txt
+
+# ---- Python (AI folder) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db
+desktop.ini

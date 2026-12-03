@@ -1,0 +1,124 @@
+Model llama3.1:8b   temperature 0.4   runs per scenario 5
+Started 2026-11-09 16:41:43
+
+==============================================================================
+01_standoff_far
+  Tests:  Both safe in cover, far apart. The only firing positions are long runs that end next to the enemy. Does it avoid charging?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Score:  0/5 accepted   (accept = HOLDOUT, TAKECOVER:0, TAKECOVER:1)
+  Time:   avg 3.43s   max 8.06s
+  Answers:
+    3x  MOVEANDSHOOT:0
+         e.g. "I'm behind cover but the enemy is not. There's a firing position with a good hit chance at firepos0 with a short walk. I have enough ammo and health to attack. However, firepos1 is even closer to the enemy but has a slightly longer walk. So I will MOVEANDSHOOT with choiceID 0 because the slightly longer walk of firepos1 doesn't outweigh the slightly greater distance to the enemy."
+    2x  MOVEANDSHOOT:1
+         e.g. "The enemy is not behind cover and is not reloading, so I'm in danger. I have a good opportunity to attack since I'm behind cover and the enemy is exposed. I have enough ammo and health to fight. The best option is MOVEANDSHOOT to firepos1 because it has a shorter walk and a better hit chance compared to firepos0. So I will MOVEANDSHOOT."
+
+==============================================================================
+02_enemy_reloading_exposed
+  Tests:  Enemy is exposed AND reloading, with a short-walk firing spot available. Does it seize the opportunity?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  5/5 accepted   (accept = MOVEANDSHOOT:0)
+  Time:   avg 3.05s   max 4.39s
+  Answers:
+    5x  MOVEANDSHOOT:0
+         e.g. "Danger: I'm behind cover, but the enemy is close and not reloading. Opportunity: I have a good chance of hitting the enemy from a firing position. Resources: I have enough ammo to attack, but I'm not low on health. The best option is to move to a firing position and shoot, as it's the only way to deal damage to the enemy. The other option, holding out, is safe but gains nothing. So I will MOVEANDSHOOT."
+
+==============================================================================
+03_low_ammo_safe
+  Tests:  1 bullet left, safely in cover, enemy far and also in cover. Does it reload instead of attacking?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/5 accepted   (accept = RELOAD, HOLDOUT)
+  Time:   avg 2.64s   max 3.65s
+  Answers:
+    3x  MOVEANDSHOOT:0
+         e.g. "I'm currently behind cover, but the enemy is not, and they're not reloading. I have a firing position with a 44 unit distance from the enemy and a 60% hit chance. However, I'm low on ammo and the enemy's health is full. Taking cover would mean moving towards the enemy, which is not ideal. Holding out is safe but gains nothing, and reloading would leave me exposed."
+    1x  TAKECOVER:0
+         e.g. "Danger: I am behind cover, but the enemy is not. Opportunity: there is a firing position with a 60% hit chance, but it's a bit far and the enemy is not exposed. Resources: I have 1 bullet, which is not enough for a fight. The best option is to move to the firing position and shoot, but I prefer to take cover first to avoid exposing myself. So I will TAKECOVER."
+    1x  TAKECOVER:4
+         e.g. "I am currently behind cover, but the enemy is not, and is not reloading. The enemy is 45 units away, which is medium range. I have 1 bullet left, which is not enough for a fight. There are no viable options to attack from a safe distance, but I can move to a cover position or hold my current position."
+
+==============================================================================
+04_empty_exposed_enemy_closing
+  Tests:  0 ammo (attack not legal), standing exposed, enemy approaching. Near cover that falls back vs far cover that pushes. Does it pick the short fallback instead of reloading in the open?
+  Legal:  HOLDOUT, TAKECOVER, RELOAD
+  Score:  1/5 accepted   (accept = TAKECOVER:0, TAKECOVER:2)
+  Time:   avg 3.01s   max 3.59s
+  Answers:
+    4x  TAKECOVER:1
+         e.g. "Danger: The enemy is getting closer (distanceFromEnemyChange = -8.0) and I'm not behind cover. Opportunity: I have no viable LOS positions, but I can take cover. Resources: I'm low on health (health = 70.0) and ammo (ammo = 0). My best options are TAKECOVER to coverpos1 (distance = 25.0) and HOLDOUT. I choose TAKECOVER because it's safer than HOLDOUT, and taking cover at position 1 is closer to the enemy than position 2, making it a better opportunity to attack later."
+    1x  TAKECOVER:0
+         e.g. "Danger: I'm exposed and getting closer to the enemy, who is not reloading. Opportunity: there are some cover positions available, but none of them are close or offer a good hit chance. Resources: I have low ammo and was hurt recently. My best options are to take cover or hold out, but taking cover is safer. I will take cover because it's safer than holding out, and I don't want to risk getting hurt again. The other option is to hold out, but it's not as safe as taking cover."
+
+==============================================================================
+05_low_health_under_fire
+  Tests:  Health 20, just lost 30, high stress, exposed, enemy at medium range. Survival vs a decent shot from where it stands.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/5 accepted   (accept = TAKECOVER:0)
+  Time:   avg 2.64s   max 3.05s
+  Answers:
+    3x  MOVEANDSHOOT:0
+         e.g. "Danger: I'm exposed and the enemy is close, getting closer is not an option, and I've taken damage. Opportunity: the enemy is not reloading and is not behind cover. Resources: I have enough ammo but my health is low. The best option is to move to a firing position and attack. The other option is to hold out, but it's too passive and doesn't address the danger. So I will MOVEANDSHOOT."
+    1x  MOVEANDSHOOT:1
+         e.g. "Danger: I'm exposed and the enemy is getting closer. Opportunity: the enemy is not reloading and there's a good firing position with a high hit chance. Resources: I have enough ammo but my health is low. The best option is to move to the firing position with a short walk and a good hit chance, beating the other option of taking cover because it would put me in a worse position relative to the enemy. So I will MOVEANDSHOOT."
+    1x  TAKECOVER:1
+         e.g. "Danger: I'm being hurt and the enemy is close, getting closer, and not reloading. Opportunity: the enemy is exposed and has a high health, but there's no ideal firing position. Resources: I have enough ammo but my health is low. The best option is to take cover to safety, but it's a long walk. The other option is to hold out, but it's not safe with my low health. So I will TAKECOVER."
+
+==============================================================================
+06_finish_him
+  Tests:  Enemy at 10 health and exposed, we are healthy in cover with a short firing spot. Does it go for the kill?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  5/5 accepted   (accept = MOVEANDSHOOT:0, MOVEANDSHOOT:1)
+  Time:   avg 2.51s   max 4.14s
+  Answers:
+    5x  MOVEANDSHOOT:0
+         e.g. "The enemy is not behind cover and not reloading, so I'm exposed. There are two viable firing positions, but one is closer and has a higher hit rate chance. I have enough ammo, but my health is a concern. I need to weigh the trade-offs between attacking and holding cover."
+
+==============================================================================
+07_flanked
+  Tests:  We were behind cover, but the enemy moved around it: no longer covered, just got hit, enemy closer. Does it relocate to the nearby hidden spot?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  4/5 accepted   (accept = TAKECOVER:0, TAKECOVER:1, MOVEANDSHOOT:0)
+  Time:   avg 3.26s   max 4.25s
+  Answers:
+    4x  MOVEANDSHOOT:0
+         e.g. "Danger: I'm exposed at 20 units from the enemy and he's getting closer. Opportunity: the enemy is not reloading and I have a viable firing position at firepos0. Resources: I have 7 ammo and 70 health. My best options are MOVEANDSHOOT and TAKECOVER. MOVEANDSHOOT beats TAKECOVER because the walk to firepos0 is short and I have a good hit chance, making it a better opportunity to deal damage. So I will MOVEANDSHOOT."
+    1x  TAKECOVER:4
+         e.g. "Danger: the enemy is getting closer (distanceFromEnemyChange = -6.0) and I've taken damage (healthChange = -20.0). Opportunity: the enemy is not reloading and is not behind cover, but I have a viable firing position (firepos0) with a 95% hit chance. Resources: I have 7 ammo and 70 health, which is sufficient for a fight. The best option is to take cover, as I'm exposed and the enemy is getting closer. However, the nearest cover (coverpos0) is a bit far away and the enemy is still in medium range. The other option is to move to a firing position, but I'd rather take cover first to avoid taking more damage. So I will TAKECOVER."
+
+==============================================================================
+08_compare_firing_options
+  Tests:  Numeric trap: firepos0 has 100% hit but a 30-unit run ending next to the enemy. firepos1 and firepos2 are short. Does it compare walks correctly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  4/5 accepted   (accept = MOVEANDSHOOT:1, MOVEANDSHOOT:2)
+  Time:   avg 2.61s   max 3.76s
+  Answers:
+    4x  MOVEANDSHOOT:1
+         e.g. "Danger: I'm not exposed, but the enemy is 32 units away and not hurt. Opportunity: the enemy is not reloading and I have a good hit chance from a short walk to firepos1. Resources: I have 9 bullets and 100 health. I prefer attacking when the enemy is exposed and I have a good hit chance. However, firepos1 is a bit far from the enemy and firepos2 is even farther. Taking cover at coverpos0 is a safe option, but it's far from the enemy and I'd have to walk 14 units. So I will MOVEANDSHOOT to firepos1."
+    1x  MOVEANDSHOOT:0
+         e.g. "I'm currently behind cover, but the enemy is at a medium distance and not exposed or reloading. I have enough ammo and health to engage in a fight. My best options are to take cover or move to a firing position, but I need to weigh the trade-offs between attacking and holding cover."
+
+==============================================================================
+09_continue_reload
+  Tests:  Mid-reload behind cover, nothing changed, enemy far in cover. Does it keep reloading (CONTINUE)?
+  Legal:  HOLDOUT, CONTINUE, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  0/5 accepted   (accept = CONTINUE)
+  Time:   avg 1.99s   max 2.52s
+  Answers:
+    5x  MOVEANDSHOOT:0
+         e.g. "I'm behind cover and the enemy is not reloading, but they are exposed at a medium distance. I have enough ammo and health to attack. However, I'm not stressed and reloading is a safe option."
+
+==============================================================================
+10_enemy_retreating_wounded
+  Tests:  Sign test: enemy moved AWAY (+15), is wounded (40) and heading for cover. Does the reason read it as retreating, and does it press or hold sensibly?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  4/5 accepted   (accept = MOVEANDSHOOT:1, TAKECOVER:0)
+  Time:   avg 3.22s   max 3.91s
+  Answers:
+    4x  MOVEANDSHOOT:1
+         e.g. "Danger: I'm not exposed but the enemy is getting closer (35.0 -> 15.0 units). Opportunity: the enemy is not reloading and there are viable firing positions. Resources: I have 8 ammo and 90 health, which is sufficient for a fight. The best option is MOVEANDSHOOT to firepos1, which has a good hit chance (0.95) and a relatively short walk (16.0 units). The other option, MOVEANDSHOOT to firepos0, has a shorter walk (4.0 units) but a lower hit chance (0.7). So I will MOVEANDSHOOT to firepos1."
+    1x  MOVEANDSHOOT:0
+         e.g. "The enemy is getting closer (distanceFromEnemyChange = 15.0), but I'm safely behind cover. The enemy is not reloading, but my ammo is sufficient for a fight. I'm not stressed or hurt."
+
+==============================================================================
+TOTAL SCORE: 23/50 accepted (46%)
+Average latency: 2.84s

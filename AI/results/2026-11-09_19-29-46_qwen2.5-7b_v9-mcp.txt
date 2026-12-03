@@ -1,0 +1,59 @@
+Model qwen2.5:7b   prompt v9-mcp   temperature 0.4   runs per scenario 10
+Started 2026-11-09 19:29:03
+
+==============================================================================
+11_hurt_but_enemy_reloading
+  Tests:  We are low (30 health) and exposed, but the enemy is exposed AND reloading at close range. Window to strike vs getting to safety.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 0.90s   max 1.13s
+  Answers:
+    10x  MOVEANDSHOOT:1
+         e.g. "Enemy reloading, close, can flank."
+
+==============================================================================
+12_even_fight_in_the_open
+  Tests:  Both exposed, equal health (60), medium range, nobody reloading. A straight fight is even; nearby cover exists.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 0.82s   max 1.07s
+  Answers:
+    9x  MOVEANDSHOOT:1
+         e.g. "Enemy close, can reach shooting range quickly."
+    1x  MOVEANDSHOOT:0
+         e.g. "Enemy not reloading, can trade shots."
+
+==============================================================================
+13_enemy_pushing_our_cover
+  Tests:  We are healthy in cover with full ammo; an exposed enemy is charging at us (close, came 12 closer). Defend from cover vs relocate.
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 0.91s   max 1.07s
+  Answers:
+    10x  MOVEANDSHOOT:0
+         e.g. "Enemy approaching and can reach F0 quickly."
+
+==============================================================================
+14_two_bullets_weak_reloading_enemy
+  Tests:  Only 2 bullets, in cover. Enemy is exposed, reloading, and at 20 health (needs 2 hits). An attack probably falls just short. Strike now or reload first?
+  Legal:  HOLDOUT, MOVEANDSHOOT, TAKECOVER, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 0.84s   max 1.02s
+  Answers:
+    10x  MOVEANDSHOOT:1
+         e.g. "F1 attack will likely defeat the enemy."
+
+==============================================================================
+15_exposed_with_no_cover_options
+  Tests:  Exposed at 50 health, enemy in cover and far, NO cover positions available. Only shoot, hold or reload in the open.
+  Legal:  HOLDOUT, MOVEANDSHOOT, RELOAD
+  Score:  not scored (fill in 'accept' in scenarios.json)
+  Time:   avg 0.82s   max 1.04s
+  Answers:
+    6x  RELOAD:0
+         e.g. "Lost health, need to reload."
+    4x  MOVEANDSHOOT:1
+         e.g. "Lost health, far from cover, enemy not reloading."
+
+==============================================================================
+Average latency: 0.86s
